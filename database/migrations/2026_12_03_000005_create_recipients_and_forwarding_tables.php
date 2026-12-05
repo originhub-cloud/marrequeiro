@@ -26,7 +26,8 @@ return new class extends Migration
         Schema::create('complaint_category_recipient', function (Blueprint $table) {
             $table->foreignId('recipient_id')->constrained()->cascadeOnDelete();
             $table->foreignId('complaint_category_id')->constrained()->cascadeOnDelete();
-            $table->primary(['recipient_id', 'complaint_category_id']);
+            // Nomes explícitos: o MySQL limita identificadores a 64 caracteres
+            $table->primary(['recipient_id', 'complaint_category_id'], 'category_recipient_primary');
         });
 
         Schema::create('reports', function (Blueprint $table) {
@@ -85,7 +86,7 @@ return new class extends Migration
             $table->foreignId('forwarding_batch_id')->constrained()->cascadeOnDelete();
             $table->foreignId('complaint_id')->constrained()->cascadeOnDelete();
             $table->foreignId('collective_demand_id')->nullable()->constrained()->nullOnDelete();
-            $table->unique(['forwarding_batch_id', 'complaint_id']);
+            $table->unique(['forwarding_batch_id', 'complaint_id'], 'forwarding_batch_complaint_unique');
         });
 
         Schema::create('forwarding_history', function (Blueprint $table) {
